@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CS210 Autograder Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar card">
+        <div>
+          <h1>CS210 Autograder</h1>
+          <p class="muted">Instructor dashboard for PRD-aligned grading</p>
+          <p id="action-status" class="muted"></p>
+        </div>
+        <div class="topbar-controls">
+          <select id="team-select"></select>
+          <button id="force-refresh-btn" class="btn btn-primary">Force Refresh</button>
+          <button id="nightly-backfill-btn" class="btn">Run Nightly Backfill</button>
+        </div>
+      </header>
+
+      <main class="stack">
+        <section class="card">
+          <h2>Team PRD</h2>
+          <form id="prd-form">
+            <input id="prd-link" type="url" placeholder="Google Drive link" />
+            <div class="row">
+              <input id="prd-file" type="file" />
+              <button class="btn" type="submit">Save PRD</button>
+            </div>
+            <p class="muted">Use either a Google Drive link or a file upload.</p>
+            <p id="prd-source" class="muted"></p>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>Overall Progress Summary</h2>
+          <p id="overall-summary" class="text-block"></p>
+          <p id="overall-note" class="muted"></p>
+        </section>
+
+        <section class="card">
+        <div class="row">
+          <h2>PR Summaries Timeline</h2>
+          <span id="report-count" class="pill"></span>
+        </div>
+        <div id="pr-list" class="pr-list"></div>
+        </section>
+
+        <section class="card">
+          <h2>P0/P1 Recommendations</h2>
+          <p id="recommendations" class="text-block"></p>
+        </section>
+
+        <section class="card">
+          <h2>Talk to Autograder (Experimental)</h2>
+          <textarea id="chat-question" rows="3" placeholder="Ask about a specific PR or trend..."></textarea>
+          <button id="chat-btn" class="btn">Generate Insight</button>
+          <p id="chat-response" class="text-block"></p>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+  </html>

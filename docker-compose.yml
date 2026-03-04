@@ -1,0 +1,18 @@
+services:
+  autograder:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: cs210-autograder
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend/.env
+    environment:
+      - DATABASE_URL=sqlite:///./data/autograder.db
+    volumes:
+      - autograder_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  autograder_data:
