@@ -2,6 +2,8 @@
 
 Instructor-facing dashboard to grade PRs against team PRDs.
 
+[Made with Cursor, based on my PRD](https://docs.google.com/document/d/1SwcZMVLgt1cZradSjfQ9DGCU_sq67-FIuKUGz9Q_pss/edit?tab=t.0#heading=h.5nj8e67m7itm)
+
 ## What This Includes
 
 - Team selector for CS210 project repos
